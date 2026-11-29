@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Exports\StockMovementByWarehouseExport;
 use App\Models\Document;
 use App\Models\Warehouse;
 use App\Models\Product;
@@ -10,6 +11,7 @@ use App\Models\StockMovement;
 use App\Models\Unit;
 use Carbon\Carbon;
 use Illuminate\View\View;
+use Maatwebsite\Excel\Facades\Excel;
 
 use Barryvdh\DomPDF\Facade\Pdf;
 //use GuzzleHttp\Psr7\Request;
@@ -62,7 +64,7 @@ class ReportController extends Controller
             ->get();
 
         return PDF::setOptions(['isHtml5ParserEnabled' => true, 'isRemoteEnabled' => true])
-                ->loadView('exports.stock-movement-by-warehouse', [
+                ->loadView('exports.pdf.stock-movement-by-warehouse', [
                     'title' => $warehouse->name . '_' . $start_date . '_' . $end_date,
                     'stock_movements' => $stock_movements,
                     'start_date' => $start_date,
@@ -73,12 +75,17 @@ class ReportController extends Controller
                 ->stream($warehouse->name . '_' . $start_date . '_' . $end_date . '.pdf');
     }
 
+    public function export_stock_movement_by_warehouse_excel(FormRequest $request)
+    {
+        return Excel::download(new StockMovementByWarehouseExport($request), 'warehouse_stock_movement' . time() . '.xlsx');
+    }
+
     public function document_show($id)
     {
         $document = Document::findOrFail($id);
 
         return PDF::setOptions(['isHtml5ParserEnabled' => true, 'isRemoteEnabled' => true])
-                ->loadView('exports.document-show', [
+                ->loadView('exports.pdf.document-show', [
                     'title' => $document->document_type . '_' . $document->document_no,
                     'document' => $document,
                 ])
