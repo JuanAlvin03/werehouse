@@ -1,15 +1,28 @@
 <x-wms-layout title="Stock Movement Report">
     <x-page-header title="{{ $warehouse->name }} Warehouse" subtitle="{{ $start_date }} - {{ $end_date }}">
         <x-slot:actions>
-            <form action="{{ route('reports.stock-movement-by-warehouse.export.pdf') }}" method="POST" style="display: inline;">
-                <input type="hidden" name="warehouse_id" value="{{$warehouse->id}}">
-                <input type="hidden" name="start_date" value="{{$start_date}}">
-                <input type="hidden" name="end_date" value="{{$end_date}}">
-                @csrf
-                <button type="submit" class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">
-                    Export to PDF
-                </button>
-            </form>
+            <div class="flex items-center gap-2">
+                <form action="{{ route('reports.stock-movement-by-warehouse.export.pdf') }}" method="POST" style="display: inline;">
+                    <input type="hidden" name="warehouse_id" value="{{$warehouse->id}}">
+                    <input type="hidden" name="start_date" value="{{$start_date}}">
+                    <input type="hidden" name="end_date" value="{{$end_date}}">
+                    @csrf
+                    <button type="submit" class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">
+                        Export to PDF
+                    </button>
+                </form>
+
+                <form action="{{ route('reports.stock-movement-by-warehouse.export.excel') }}" method="POST" style="display: inline;">
+                    <input type="hidden" name="warehouse_id" value="{{$warehouse->id}}">
+                    <input type="hidden" name="start_date" value="{{$start_date}}">
+                    <input type="hidden" name="end_date" value="{{$end_date}}">
+                    @csrf
+                    <button type="submit" class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">
+                        Export to Excel
+                    </button>
+                </form>
+            </div>
+            
         </x-slot:actions>
     </x-page-header>
 
