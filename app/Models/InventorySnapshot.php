@@ -12,7 +12,7 @@ class InventorySnapshot extends Model
 {
     use HasFactory, LogsActivity;
 
-    protected $table = 'inventory_snapshot';
+    protected $table = 'inventory_snapshots';
 /*
     protected $fillable = [
         'warehouse_id',
