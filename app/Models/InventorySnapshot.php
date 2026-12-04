@@ -13,7 +13,7 @@ class InventorySnapshot extends Model
     use HasFactory, LogsActivity;
 
     protected $table = 'inventory_snapshots';
-/*
+
     protected $fillable = [
         'warehouse_id',
         'location_id',
@@ -32,7 +32,7 @@ class InventorySnapshot extends Model
         return LogOptions::defaults()
             ->logOnly(['quantity_on_hand', 'quantity_reserved'])
             ->logOnlyDirty()
-            ->useLogName('inventory');
+            ->useLogName('inventory_snapshot');
     }
 
     // Relationships
@@ -67,6 +67,7 @@ class InventorySnapshot extends Model
         return $query->where('location_id', $locationId);
     }
 
+    /*
     public function scopeWithStock($query)
     {
         return $query->where('quantity_on_hand', '>', 0);
@@ -76,5 +77,6 @@ class InventorySnapshot extends Model
     public function getAvailableQuantityAttribute()
     {
         return $this->quantity_on_hand - $this->quantity_reserved;
-    }*/
+    }
+        */
 }
