@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Unit;
+use App\Models\InventorySnapshot;
 use App\Http\Requests\StoreUnitRequest;
 use App\Http\Requests\UpdateUnitRequest;
 use Illuminate\View\View;
@@ -12,9 +12,9 @@ class InventorySnapshotController extends Controller
 {
     public function index(): View
     {
-        //$units = Unit::paginate(15);
+        $inventory_snapshots = InventorySnapshot::paginate(15);
 
-        return view('dashboard', [
+        return view('inventory-snapshot.index', [
             //'units' => $units,
         ]);
     }
