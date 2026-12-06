@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\InventorySnapshot;
+use App\Models\Product;
+use App\Models\Warehouse;
 use App\Http\Requests\StoreUnitRequest;
 use App\Http\Requests\UpdateUnitRequest;
 use Illuminate\View\View;
@@ -12,11 +14,34 @@ class InventorySnapshotController extends Controller
 {
     public function index(): View
     {
-        $inventory_snapshots = InventorySnapshot::paginate(15);
+        return view('inventory.index');
+    }
 
-        return view('inventory-snapshot.index', [
-            //'units' => $units,
+    public function index_product(): View
+    {
+        return view('inventory.products.index', [
+            'products' => Product::paginate(10),
         ]);
     }
 
+    public function index_warehouse(): View
+    {
+        return view('inventory.warehouses.index', [
+            'warehouses' => Warehouse::paginate(10),
+        ]);
+    }
+
+    public function inventory_product($id): View
+    {
+        return view('inventory.products.show', [
+            //'products' => Product::paginate(10),
+        ]);
+    }
+
+    public function inventory_warehouse($id): View
+    {
+        return view('inventory.warehouses.show', [
+            //'warehouses' => Warehouse::paginate(10),
+        ]);
+    }
 }

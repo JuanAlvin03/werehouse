@@ -19,6 +19,7 @@ use App\Http\Controllers\SupplierReturnController;
 use App\Http\Controllers\TransferController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\Auth\RegisteredUserController;
+use App\Http\Controllers\InventorySnapshotController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -70,6 +71,13 @@ Route::middleware('auth')->group(function () {
 
     // Transfer Routes
     Route::resource('transfers', TransferController::class, ['only' => ['index', 'create', 'store', 'edit', 'update']]);
+
+    // Inventory
+    Route::get('inventory', [InventorySnapshotController::class, 'index'])->name('inventory.index');
+    Route::get('inventory/products', [InventorySnapshotController::class, 'index_product'])->name('inventory.product.index');
+    Route::get('inventory/warehouses', [InventorySnapshotController::class, 'index_warehouse'])->name('inventory.warehouse.index');
+    Route::get('inventory/products/{id}', [InventorySnapshotController::class, 'inventory_product'])->name('inventory.product.show');
+    Route::get('inventory/warehouses/{id}', [InventorySnapshotController::class, 'inventory_warehouse'])->name('inventory.warehouse.show');
 
     Route::get('reports', [ReportController::class, 'index'])->name('reports.index');
     Route::get('reports/stock-movement-by-warehouse/create', [ReportController::class, 'create_stock_movement_by_warehouse'])->name('reports.stock-movement-by-warehouse.create');
