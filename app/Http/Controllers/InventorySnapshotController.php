@@ -33,15 +33,17 @@ class InventorySnapshotController extends Controller
 
     public function inventory_product($id): View
     {
+        $product = Product::findOrFail($id);
         return view('inventory.products.show', [
-            //'products' => Product::paginate(10),
+            'product' => $product,
         ]);
     }
 
     public function inventory_warehouse($id): View
     {
+        $warehouse = Warehouse::findOrFail($id);
         return view('inventory.warehouses.show', [
-            //'warehouses' => Warehouse::paginate(10),
+            'warehouse' => $warehouse,
         ]);
     }
 }
