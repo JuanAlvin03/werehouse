@@ -31,6 +31,27 @@ class InventorySnapshotController extends Controller
         ]);
     }
 
+    public function generate_snapshot() 
+    {
+
+        // ideally, this runs daily, using a cron job
+        // so for first time, if there is no record, create new (by summing all the stock movements from the beginning to date before today)
+        // if there is a record of latest, use that + sum of movement from that latest to current day (date before today)
+
+        // one small problem, how to capture the qty reserved?
+        // for now, just snapshot from the inventory, since we havent implemented the reserve functionality
+
+        // get all inventory snapshots from the latest snapshot_date
+        // query, from stock movements group by warehouse_id, location_id, product_id, sum(quantity) + qty_on_hand of snapshot_date or 0
+        //          where date less than today AND (date more than snapshot_date) if set
+
+        // after getting the needed records
+
+        // loop through the collection
+        // create inventory snapshot for each collection (warehouse, location, product, qty on hand, qty reserved = 0 for now i think, so dont have to query inventory)
+
+    }
+
     public function inventory_product($id): View
     {
         $product = Product::findOrFail($id);
