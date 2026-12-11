@@ -7,11 +7,18 @@ use App\Models\Product;
 use App\Models\Warehouse;
 use App\Http\Requests\StoreUnitRequest;
 use App\Http\Requests\UpdateUnitRequest;
+use App\Services\InventorySnapshotService;
 use Illuminate\View\View;
 use Illuminate\Http\RedirectResponse;
 
 class InventorySnapshotController extends Controller
 {
+    protected InventorySnapshotService $inventorySnapshotService;
+
+    public function __construct(InventorySnapshotService $inventorySnapshotService)
+    {
+        $this->inventorySnapshotService = $inventorySnapshotService;
+    }
     public function index(): View
     {
         return view('inventory.index');
@@ -50,6 +57,15 @@ class InventorySnapshotController extends Controller
         // loop through the collection
         // create inventory snapshot for each collection (warehouse, location, product, qty on hand, qty reserved = 0 for now i think, so dont have to query inventory)
 
+        try {
+            $this->inventorySnapshotService->generateDailySnapshot();
+
+            return redirect()->route('inventory.index')
+                ->with('success', "Inventory snapshot successfully created");
+        } catch (\Exception $e) {
+            return redirect()->back()
+                ->with('error', "Failed to create inventory snapshot: {$e->getMessage()}");
+        }
     }
 
     public function inventory_product($id): View

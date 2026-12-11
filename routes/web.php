@@ -74,6 +74,7 @@ Route::middleware('auth')->group(function () {
 
     // Inventory
     Route::get('inventory', [InventorySnapshotController::class, 'index'])->name('inventory.index');
+    Route::get('inventory/generate-snapshot', [InventorySnapshotController::class, 'generate_snapshot'])->name('inventory.generate-snapshot');
     Route::get('inventory/products', [InventorySnapshotController::class, 'index_product'])->name('inventory.product.index');
     Route::get('inventory/warehouses', [InventorySnapshotController::class, 'index_warehouse'])->name('inventory.warehouse.index');
     Route::get('inventory/products/{id}', [InventorySnapshotController::class, 'inventory_product'])->name('inventory.product.show');
