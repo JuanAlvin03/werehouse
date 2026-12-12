@@ -63,6 +63,11 @@ class Product extends Model
         return $this->hasMany(Inventory::class, 'product_id');
     }
 
+    public function inventorySnapshots(): HasMany
+    {
+        return $this->hasMany(InventorySnapshot::class, 'product_id');
+    }
+
     // Scopes
     public function scopeActive($query)
     {

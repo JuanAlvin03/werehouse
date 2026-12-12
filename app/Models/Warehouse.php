@@ -54,6 +54,11 @@ class Warehouse extends Model
         return $this->hasMany(Inventory::class, 'warehouse_id');
     }
 
+    public function inventorySnapshots(): HasMany
+    {
+        return $this->hasMany(InventorySnapshot::class, 'warehouse_id');
+    }
+
     // Scopes
     public function scopeActive($query)
     {
