@@ -7,7 +7,6 @@
 
     <div class="grid gap-6 mt-6">
         <!-- Inventories -->
-        {{-- Display the snapshots of this warehouse, i think need to be able to filter by product (using ?query={id} in the link )--}}
         <x-panel title="Inventories">
             @if ($warehouse->inventorySnapshots->count())
                 <div class="overflow-x-auto">
