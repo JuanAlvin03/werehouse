@@ -93,4 +93,6 @@ class ReportController extends Controller
                 ->stream($document->document_type . '_' . $document->document_no . '.pdf');
     }
 
+    // 
+
 }

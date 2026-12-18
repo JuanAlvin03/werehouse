@@ -10,12 +10,33 @@
         <x-stat-card label="Current Reserved Quantity" value="{{ $product->inventories->sum('quantity_reserved') }}" tone="warning" icon='<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3.5 20V8.5L12 4l8.5 4.5V20M7 10h10M7 14h10M7 18h10" /></svg>' />
     </div>
 
-    {{-- add another panel / card here for filtering form --}}
+    <div class="grid gap-6 mt-6">
+        <x-panel title="Filter Inventory Records">
+            <form action="{{ route('inventory.product.show', $product) }}" method="GET">
+                <x-form-field label="Warehouse" for="warehouse_id">
+                    <select id="warehouse_id" name="warehouse_id" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-800 focus:border-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-200" required>
+                        <option value="">Select warehouse</option>
+                        @foreach ($warehouses as $warehouse)
+                            <option value="{{ $warehouse->id }}" {{ old('warehouse_id') == $warehouse->id ? 'selected' : '' }}>
+                                {{ $warehouse->code }} - {{ $warehouse->name }}
+                            </option>
+                        @endforeach
+                    </select>
+                    @error('warehouse_id') <span class="text-sm text-rose-600">{{ $message }}</span> @enderror
+                </x-form-field>
+
+                <div class="flex items-center justify-end gap-3 pt-4 border-slate-200">
+                    <a href="{{ route('inventory.product.show', $product) }}" class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">Reset</a>
+                    <x-primary-button>Filter</x-primary-button>
+                </div>
+            </form>
+        </x-panel>
+    </div>
 
     <div class="grid gap-6 mt-6">
         <!-- Inventories -->
         <x-panel title="Inventory Snapshots">
-            @if ($product->inventorySnapshots->count())
+            @if ($snapshots->count())
                 <div class="overflow-x-auto">
                     <table class="min-w-full divide-y divide-slate-200 text-left text-sm text-slate-700">
                         <thead class="bg-slate-50">
@@ -27,7 +48,7 @@
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-slate-200">
-                            @foreach ($product->inventorySnapshots as $item)
+                            @foreach ($snapshots as $item)
                                 <tr>
                                     <td class="px-4 py-3 font-medium text-slate-800">{{ $item->warehouse?->name }}</td>
                                     <td class="px-4 py-3 font-medium text-slate-800">{{ $item->snapshot_date /*->format('M d, Y')*/ }}</td>

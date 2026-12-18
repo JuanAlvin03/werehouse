@@ -10,6 +10,7 @@ use App\Http\Requests\UpdateUnitRequest;
 use App\Services\InventorySnapshotService;
 use Illuminate\View\View;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 
 class InventorySnapshotController extends Controller
 {
@@ -68,11 +69,20 @@ class InventorySnapshotController extends Controller
         }
     }
 
-    public function inventory_product($id): View
+    public function inventory_product($id, Request $request): View
     {
         $product = Product::findOrFail($id);
+
+        $snapshots = InventorySnapshot::where('product_id', $product->id);
+        if ($request->warehouse_id) {
+            $snapshots = $snapshots->where('warehouse_id', $request->warehouse_id);
+        }
+        $snapshots = $snapshots->get();
+
         return view('inventory.products.show', [
             'product' => $product,
+            'warehouses' => Warehouse::all(),
+            'snapshots' => $snapshots,
         ]);
     }
 
