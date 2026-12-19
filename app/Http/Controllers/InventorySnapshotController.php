@@ -83,14 +83,25 @@ class InventorySnapshotController extends Controller
             'product' => $product,
             'warehouses' => Warehouse::all(),
             'snapshots' => $snapshots,
+            'warehouse_id' => $request->warehouse_id,
         ]);
     }
 
-    public function inventory_warehouse($id): View
+    public function inventory_warehouse($id, Request $request): View
     {
         $warehouse = Warehouse::findOrFail($id);
+
+        $snapshots = InventorySnapshot::where('warehouse_id', $warehouse->id);
+        if ($request->product_id) {
+            $snapshots = $snapshots->where('product_id', $request->product_id);
+        }
+        $snapshots = $snapshots->get();
+
         return view('inventory.warehouses.show', [
             'warehouse' => $warehouse,
+            'products' => Product::all(),
+            'snapshots' => $snapshots,
+            'product_id' => $request->product_id,
         ]);
     }
 }

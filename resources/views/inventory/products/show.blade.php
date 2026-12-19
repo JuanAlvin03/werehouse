@@ -10,6 +10,7 @@
         <x-stat-card label="Current Reserved Quantity" value="{{ $product->inventories->sum('quantity_reserved') }}" tone="warning" icon='<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3.5 20V8.5L12 4l8.5 4.5V20M7 10h10M7 14h10M7 18h10" /></svg>' />
     </div>
 
+    {{-- Filter Form --}}
     <div class="grid gap-6 mt-6">
         <x-panel title="Filter Inventory Records">
             <form action="{{ route('inventory.product.show', $product) }}" method="GET">

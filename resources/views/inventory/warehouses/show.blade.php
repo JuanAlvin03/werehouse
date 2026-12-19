@@ -5,10 +5,34 @@
         </x-slot:actions>
     </x-page-header>
 
+    {{-- Filter Form --}}
+    <div class="grid gap-6 mt-6">
+        <x-panel title="Filter Inventory Records">
+            <form action="{{ route('inventory.warehouse.show', $warehouse) }}" method="GET">
+                <x-form-field label="Product" for="product_id">
+                    <select id="product_id" name="product_id" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-800 focus:border-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-200" required>
+                        <option value="">Select product</option>
+                        @foreach ($products as $product)
+                            <option value="{{ $product->id }}" {{ $product_id == $product->id ? 'selected' : '' }}>
+                                {{ $product->sku }} - {{ $product->name }}
+                            </option>
+                        @endforeach
+                    </select>
+                    @error('product_id') <span class="text-sm text-rose-600">{{ $message }}</span> @enderror
+                </x-form-field>
+
+                <div class="flex items-center justify-end gap-3 pt-4 border-slate-200">
+                    <a href="{{ route('inventory.warehouse.show', $warehouse) }}" class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">Reset</a>
+                    <x-primary-button>Filter</x-primary-button>
+                </div>
+            </form>
+        </x-panel>
+    </div>
+
     <div class="grid gap-6 mt-6">
         <!-- Inventories -->
         <x-panel title="Inventories">
-            @if ($warehouse->inventorySnapshots->count())
+            @if ($snapshots->count())
                 <div class="overflow-x-auto">
                     <table class="min-w-full divide-y divide-slate-200 text-left text-sm text-slate-700">
                         <thead class="bg-slate-50">
@@ -20,7 +44,7 @@
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-slate-200">
-                            @foreach ($warehouse->inventorySnapshots as $item)
+                            @foreach ($snapshots as $item)
                                 <tr>
                                     <td class="px-4 py-3 font-medium text-slate-800">{{ $item->product?->name }}</td>
                                     <td class="px-4 py-3 font-medium text-slate-800">{{ $item->snapshot_date }}</td>
