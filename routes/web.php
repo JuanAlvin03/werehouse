@@ -78,7 +78,12 @@ Route::middleware('auth')->group(function () {
     Route::get('inventory/products', [InventorySnapshotController::class, 'index_product'])->name('inventory.product.index');
     Route::get('inventory/warehouses', [InventorySnapshotController::class, 'index_warehouse'])->name('inventory.warehouse.index');
     Route::get('inventory/products/{id}', [InventorySnapshotController::class, 'inventory_product'])->name('inventory.product.show');
+    Route::post('inventory/products/{id}/pdf', [InventorySnapshotController::class, 'inventory_product_pdf'])->name('inventory.product.pdf');
+    Route::post('inventory/products/{id}/excel', [InventorySnapshotController::class, 'inventory_product_excel'])->name('inventory.product.excel');
+
     Route::get('inventory/warehouses/{id}', [InventorySnapshotController::class, 'inventory_warehouse'])->name('inventory.warehouse.show');
+    Route::get('inventory/warehouses/{id}/pdf', [InventorySnapshotController::class, 'inventory_warehouse_pdf'])->name('inventory.warehouse.pdf');
+    Route::post('inventory/warehouses/{id}/excel', [InventorySnapshotController::class, 'inventory_warehouse_excel'])->name('inventory.warehouse.excel');
 
     Route::get('reports', [ReportController::class, 'index'])->name('reports.index');
     Route::get('reports/stock-movement-by-warehouse/create', [ReportController::class, 'create_stock_movement_by_warehouse'])->name('reports.stock-movement-by-warehouse.create');

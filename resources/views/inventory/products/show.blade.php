@@ -18,7 +18,7 @@
                     <select id="warehouse_id" name="warehouse_id" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-800 focus:border-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-200" required>
                         <option value="">Select warehouse</option>
                         @foreach ($warehouses as $warehouse)
-                            <option value="{{ $warehouse->id }}" {{ old('warehouse_id') == $warehouse->id ? 'selected' : '' }}>
+                            <option value="{{ $warehouse->id }}" {{ $warehouse_id == $warehouse->id ? 'selected' : '' }}>
                                 {{ $warehouse->code }} - {{ $warehouse->name }}
                             </option>
                         @endforeach
@@ -30,6 +30,22 @@
                     <a href="{{ route('inventory.product.show', $product) }}" class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">Reset</a>
                     <x-primary-button>Filter</x-primary-button>
                 </div>
+            </form>
+            <form action="{{ route('inventory.product.excel', $product) }}" method="POST" style="display: inline;">
+                <input type="hidden" name="product_id" value="{{$product->id}}">
+                <input type="hidden" name="warehouse_id" value="{{$warehouse_id}}">
+                @csrf
+                <button type="submit" class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">
+                    Export to Excel
+                </button>
+            </form>
+            <form action="{{ route('inventory.product.pdf', $product) }}" method="POST" style="display: inline;">
+                <input type="hidden" name="product_id" value="{{$product->id}}">
+                <input type="hidden" name="warehouse_id" value="{{$warehouse_id}}">
+                @csrf
+                <button type="submit" class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">
+                    Export to PDF
+                </button>
             </form>
         </x-panel>
     </div>
