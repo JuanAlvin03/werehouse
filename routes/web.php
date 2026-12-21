@@ -82,7 +82,7 @@ Route::middleware('auth')->group(function () {
     Route::post('inventory/products/{id}/excel', [InventorySnapshotController::class, 'inventory_product_excel'])->name('inventory.product.excel');
 
     Route::get('inventory/warehouses/{id}', [InventorySnapshotController::class, 'inventory_warehouse'])->name('inventory.warehouse.show');
-    Route::get('inventory/warehouses/{id}/pdf', [InventorySnapshotController::class, 'inventory_warehouse_pdf'])->name('inventory.warehouse.pdf');
+    Route::post('inventory/warehouses/{id}/pdf', [InventorySnapshotController::class, 'inventory_warehouse_pdf'])->name('inventory.warehouse.pdf');
     Route::post('inventory/warehouses/{id}/excel', [InventorySnapshotController::class, 'inventory_warehouse_excel'])->name('inventory.warehouse.excel');
 
     Route::get('reports', [ReportController::class, 'index'])->name('reports.index');

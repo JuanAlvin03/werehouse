@@ -3,16 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Exports\InventorySnapshotByProductExport;
+use App\Exports\InventorySnapshotByWarehouseExport;
 use App\Models\InventorySnapshot;
 use App\Models\Product;
 use App\Models\Warehouse;
-use App\Http\Requests\StoreUnitRequest;
-use App\Http\Requests\UpdateUnitRequest;
 use App\Services\InventorySnapshotService;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
 use Illuminate\View\View;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\Request;
 use Maatwebsite\Excel\Facades\Excel;
@@ -134,5 +132,31 @@ class InventorySnapshotController extends Controller
             'snapshots' => $snapshots,
             'product_id' => $request->product_id,
         ]);
+    }
+
+    public function inventory_warehouse_pdf($id, Request $request)
+    {
+        $warehouse = Warehouse::findOrFail($id);
+
+        $snapshots = InventorySnapshot::where('warehouse_id', $warehouse->id);
+        if ($request->product_id) {
+            $snapshots = $snapshots->where('product_id', $request->product_id);
+        }
+        $snapshots = $snapshots->get();
+
+        return PDF::setOptions(['isHtml5ParserEnabled' => true, 'isRemoteEnabled' => true])
+                ->loadView('exports.pdf.inventory-snapshot-by-warehouse', [
+                    'title' => $warehouse->name . '_inventory_snapshots',
+                    'snapshots' => $snapshots,
+                    'print_date' => Carbon::now()->format('d F Y'),
+                    'warehouse' => $warehouse,
+                ])
+                ->setPaper('a4', 'potrait')
+                ->stream($warehouse->name . '_inventory_snapshots' . '.pdf');
+    }
+
+    public function inventory_warehouse_excel($id, FormRequest $request)
+    {
+        return Excel::download(new InventorySnapshotByWarehouseExport($request),  $id . '_inventory_snapshot_' . time() . '.xlsx');
     }
 }
