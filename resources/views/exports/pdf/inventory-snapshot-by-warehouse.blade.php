@@ -23,6 +23,18 @@
                         <td class="info-key">Print Date</td>
                         <td class="info-val">{{ $print_date }}</td>
                     </tr>
+                    @if ($start_date)
+                        <tr>
+                            <td class="info-key">Start Date</td>
+                            <td class="info-val">{{ $start_date }}</td>
+                        </tr>
+                    @endif
+                    @if ($end_date)
+                        <tr>
+                            <td class="info-key">End Date</td>
+                            <td class="info-val">{{ $end_date }}</td>
+                        </tr>
+                    @endif
                 </table>
             </div>
 

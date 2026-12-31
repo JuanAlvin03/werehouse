@@ -24,8 +24,20 @@ class InventorySnapshotByProductExport implements FromView
         $product = Product::findOrFail($this->request->product_id);
 
         $snapshots = InventorySnapshot::where('product_id', $product->id);
+
+        $start_date = null;
+        $end_date = null;
+
         if ($this->request->warehouse_id) {
             $snapshots = $snapshots->where('warehouse_id', $this->request->warehouse_id);
+        }
+        if ($this->request->start_date) {
+            $snapshots = $snapshots->where('snapshot_date', '>=' , Carbon::parse($this->request->start_date));
+            $start_date = Carbon::parse($this->request->start_date)->format('d F Y');
+        }
+        if ($this->request->end_date) {
+            $snapshots = $snapshots->where('snapshot_date', '<=' , Carbon::parse($this->request->end_date));
+            $end_date = Carbon::parse($this->request->end_date)->format('d F Y');
         }
         $snapshots = $snapshots->get();
 
@@ -33,6 +45,8 @@ class InventorySnapshotByProductExport implements FromView
             'product' => $product,
             'snapshots' => $snapshots,
             'print_date' => Carbon::now()->format('d F Y'),
+            'start_date' => $start_date,
+            'end_date' => $end_date,
         ]);
         
     }

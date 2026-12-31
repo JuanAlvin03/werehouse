@@ -14,18 +14,29 @@
     <div class="grid gap-6 mt-6">
         <x-panel title="Filter Inventory Records">
             <form action="{{ route('inventory.product.show', $product) }}" method="GET">
-                <x-form-field label="Warehouse" for="warehouse_id">
-                    <select id="warehouse_id" name="warehouse_id" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-800 focus:border-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-200" required>
-                        <option value="">Select warehouse</option>
-                        @foreach ($warehouses as $warehouse)
-                            <option value="{{ $warehouse->id }}" {{ $warehouse_id == $warehouse->id ? 'selected' : '' }}>
-                                {{ $warehouse->code }} - {{ $warehouse->name }}
-                            </option>
-                        @endforeach
-                    </select>
-                    @error('warehouse_id') <span class="text-sm text-rose-600">{{ $message }}</span> @enderror
-                </x-form-field>
+                <div class="grid gap-5 md:grid-cols-3">
+                    <x-form-field label="Warehouse" for="warehouse_id">
+                        <select id="warehouse_id" name="warehouse_id" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-800 focus:border-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-200">
+                            <option value="">Select warehouse</option>
+                            @foreach ($warehouses as $warehouse)
+                                <option value="{{ $warehouse->id }}" {{ $warehouse_id == $warehouse->id ? 'selected' : '' }}>
+                                    {{ $warehouse->code }} - {{ $warehouse->name }}
+                                </option>
+                            @endforeach
+                        </select>
+                        @error('warehouse_id') <span class="text-sm text-rose-600">{{ $message }}</span> @enderror
+                    </x-form-field>
 
+                    <x-form-field label="Start date" for="start_date">
+                        <input type="date" id="start_date" name="start_date" value="{{ $start_date }}" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-800 focus:border-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-200">
+                        @error('start_date') <span class="text-sm text-rose-600">{{ $message }}</span> @enderror
+                    </x-form-field>
+
+                    <x-form-field label="End date" for="end_date" class="md:col-span-2">
+                        <input type="date" id="end_date" name="end_date" value="{{ $end_date }}" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-800 focus:border-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-200">
+                        @error('end_date') <span class="text-sm text-rose-600">{{ $message }}</span> @enderror
+                    </x-form-field>                    
+                </div>
                 <div class="flex items-center justify-end gap-3 pt-4 border-slate-200">
                     <a href="{{ route('inventory.product.show', $product) }}" class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">Reset</a>
                     <x-primary-button>Filter</x-primary-button>
@@ -34,6 +45,8 @@
             <form action="{{ route('inventory.product.excel', $product) }}" method="POST" style="display: inline;">
                 <input type="hidden" name="product_id" value="{{$product->id}}">
                 <input type="hidden" name="warehouse_id" value="{{$warehouse_id}}">
+                <input type="hidden" name="start_date" value="{{$start_date}}">
+                <input type="hidden" name="end_date" value="{{$end_date}}">
                 @csrf
                 <button type="submit" class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">
                     Export to Excel
@@ -42,6 +55,8 @@
             <form action="{{ route('inventory.product.pdf', $product) }}" method="POST" style="display: inline;">
                 <input type="hidden" name="product_id" value="{{$product->id}}">
                 <input type="hidden" name="warehouse_id" value="{{$warehouse_id}}">
+                <input type="hidden" name="start_date" value="{{$start_date}}">
+                <input type="hidden" name="end_date" value="{{$end_date}}">
                 @csrf
                 <button type="submit" class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">
                     Export to PDF

@@ -80,6 +80,12 @@ class InventorySnapshotController extends Controller
         if ($request->warehouse_id) {
             $snapshots = $snapshots->where('warehouse_id', $request->warehouse_id);
         }
+        if ($request->start_date) {
+            $snapshots = $snapshots->where('snapshot_date', '>=' , Carbon::parse($request->start_date));
+        }
+        if ($request->end_date) {
+            $snapshots = $snapshots->where('snapshot_date', '<=' , Carbon::parse($request->end_date));
+        }
         $snapshots = $snapshots->get();
 
         return view('inventory.products.show', [
@@ -87,16 +93,28 @@ class InventorySnapshotController extends Controller
             'warehouses' => Warehouse::all(),
             'snapshots' => $snapshots,
             'warehouse_id' => $request->warehouse_id,
+            'start_date' => $request->start_date,
+            'end_date' => $request->end_date,
         ]);
     }
 
     public function inventory_product_pdf($id, Request $request)
     {
         $product = Product::findOrFail($id);
+        $start_date = null;
+        $end_date = null;
 
         $snapshots = InventorySnapshot::where('product_id', $product->id);
         if ($request->warehouse_id) {
             $snapshots = $snapshots->where('warehouse_id', $request->warehouse_id);
+        }
+        if ($request->start_date) {
+            $snapshots = $snapshots->where('snapshot_date', '>=' , Carbon::parse($request->start_date));
+            $start_date = Carbon::parse($request->start_date)->format('d F Y');
+        }
+        if ($request->end_date) {
+            $snapshots = $snapshots->where('snapshot_date', '<=' , Carbon::parse($request->end_date));
+            $end_date = Carbon::parse($request->end_date)->format('d F Y');
         }
         $snapshots = $snapshots->get();
 
@@ -106,6 +124,8 @@ class InventorySnapshotController extends Controller
                     'snapshots' => $snapshots,
                     'print_date' => Carbon::now()->format('d F Y'),
                     'product' => $product,
+                    'start_date' => $start_date,
+                    'end_date' => $end_date,
                 ])
                 ->setPaper('a4', 'potrait')
                 ->stream($product->sku . '_inventory_snapshots' . '.pdf');
@@ -124,6 +144,12 @@ class InventorySnapshotController extends Controller
         if ($request->product_id) {
             $snapshots = $snapshots->where('product_id', $request->product_id);
         }
+        if ($request->start_date) {
+            $snapshots = $snapshots->where('snapshot_date', '>=' , Carbon::parse($request->start_date));
+        }
+        if ($request->end_date) {
+            $snapshots = $snapshots->where('snapshot_date', '<=' , Carbon::parse($request->end_date));
+        }
         $snapshots = $snapshots->get();
 
         return view('inventory.warehouses.show', [
@@ -131,16 +157,28 @@ class InventorySnapshotController extends Controller
             'products' => Product::all(),
             'snapshots' => $snapshots,
             'product_id' => $request->product_id,
+            'start_date' => $request->start_date,
+            'end_date' => $request->end_date,
         ]);
     }
 
     public function inventory_warehouse_pdf($id, Request $request)
     {
         $warehouse = Warehouse::findOrFail($id);
+        $start_date = null;
+        $end_date = null;
 
         $snapshots = InventorySnapshot::where('warehouse_id', $warehouse->id);
         if ($request->product_id) {
             $snapshots = $snapshots->where('product_id', $request->product_id);
+        }
+        if ($request->start_date) {
+            $snapshots = $snapshots->where('snapshot_date', '>=' , Carbon::parse($request->start_date));
+            $start_date = Carbon::parse($request->start_date)->format('d F Y');
+        }
+        if ($request->end_date) {
+            $snapshots = $snapshots->where('snapshot_date', '<=' , Carbon::parse($request->end_date));
+            $end_date = Carbon::parse($request->end_date)->format('d F Y');
         }
         $snapshots = $snapshots->get();
 
@@ -150,6 +188,8 @@ class InventorySnapshotController extends Controller
                     'snapshots' => $snapshots,
                     'print_date' => Carbon::now()->format('d F Y'),
                     'warehouse' => $warehouse,
+                    'start_date' => $start_date,
+                    'end_date' => $end_date,
                 ])
                 ->setPaper('a4', 'potrait')
                 ->stream($warehouse->name . '_inventory_snapshots' . '.pdf');

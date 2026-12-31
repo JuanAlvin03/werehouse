@@ -14,6 +14,20 @@
         <td>:</td>
         <td>{{ $print_date }}</td>
     </tr>
+    @if ($start_date)
+        <tr>
+            <td>Start Date</td>
+            <td>:</td>
+            <td>{{ $start_date }}</td>
+        </tr>
+    @endif
+    @if ($end_date)
+        <tr>
+            <td>End Date</td>
+            <td>:</td>
+            <td>{{ $end_date }}</td>
+        </tr>
+    @endif
 </table>
 
 <table>
